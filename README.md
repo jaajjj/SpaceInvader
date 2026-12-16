@@ -11,7 +11,7 @@
 <img src="https://img.shields.io/badge/Paper2D-3B2F63?style=flat-square" alt="Paper2D" />
 <img src="https://img.shields.io/badge/UQAC-TP1-8E7CC3?style=flat-square" alt="UQAC TP1" />
 
-[Le projet](#le-projet) &nbsp;·&nbsp; [Le jeu](#le-jeu) &nbsp;·&nbsp; [Aperçu](#aperçu) &nbsp;·&nbsp; [Sous le capot](#sous-le-capot) &nbsp;·&nbsp; [Jouer](#jouer)
+[Le projet](#le-projet) &nbsp;|&nbsp; [Le jeu](#le-jeu) &nbsp;|&nbsp; [Aperçu](#aperçu) &nbsp;|&nbsp; [Sous le capot](#sous-le-capot) &nbsp;|&nbsp; [Jouer](#jouer)
 
 </div>
 
@@ -97,7 +97,7 @@ La cadence d'apparition suit la courbe `10 + √(7 × secondes)` : le jeu reste 
 <summary><b>Stack technique</b></summary>
 <br>
 
-Unreal Engine 5.8 · C++ et Blueprints · Paper2D · Git LFS
+Unreal Engine 5.8 | C++ et Blueprints | Paper2D | Git LFS
 
 </details>
 
@@ -108,5 +108,5 @@ Le jeu sera bientôt disponible sur itch.io.
 <br>
 
 <div align="center">
-<sub>Sami Hajadi · UQAC 2026</sub>
+<sub>Sami Hajadi | UQAC 2026</sub>
 </div>
