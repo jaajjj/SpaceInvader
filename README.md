@@ -1,90 +1,112 @@
-<h1 align="center">🚀 Space Invader</h1>
+<div align="center">
 
-<p align="center">
-  <img src="docs/media/space_1_gameplay.gif" width="560" alt="Gameplay Space Invader" />
-</p>
+<img src="docs/media/space_1_gameplay.gif" width="560" alt="Space Invader en jeu" />
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Unreal_Engine_5-0E1128?style=for-the-badge&logo=unrealengine&logoColor=white" alt="Unreal Engine 5" />
-  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/Paper2D-1E90FF?style=for-the-badge" alt="Paper2D" />
-  <img src="https://img.shields.io/badge/itch.io-Bientôt-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="itch.io" />
-</p>
+# Space Invader
 
-<p align="center">
-  <em>Un shoot'em up spatial en 2D : esquivez, tirez et survivez à la pluie d'astéroïdes.</em>
-</p>
+**Un shoot'em up spatial en 2D, et mon tout premier jeu sous Unreal Engine.**
 
----
+<img src="https://img.shields.io/badge/Unreal_Engine-5.8-3B2F63?style=flat-square&logo=unrealengine&logoColor=white" alt="Unreal Engine 5.8" />
+<img src="https://img.shields.io/badge/C++-3B2F63?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
+<img src="https://img.shields.io/badge/Paper2D-3B2F63?style=flat-square" alt="Paper2D" />
+<img src="https://img.shields.io/badge/UQAC-TP1-8E7CC3?style=flat-square" alt="UQAC TP1" />
 
-## Contexte du Projet
+[Le projet](#le-projet) &nbsp;·&nbsp; [Le jeu](#le-jeu) &nbsp;·&nbsp; [Aperçu](#aperçu) &nbsp;·&nbsp; [Sous le capot](#sous-le-capot) &nbsp;·&nbsp; [Jouer](#jouer)
 
-**Space Invader** est mon **premier projet sous Unreal Engine**, réalisé lors du **TP1** de programmation avec moteur de jeu à l'**UQAC**.
+</div>
 
-🎯 **Objectif du projet :** prendre en main **Unreal Engine 5** et son architecture en **C++** (Actors, Pawns, composants, timers, collisions, UI) en créant un jeu complet de A à Z.
+<br>
 
----
+## Le projet
 
-## Le Concept
+Space Invader est le **TP1** du cours de programmation avec moteur de jeu. Le but était de prendre en main Unreal Engine et son architecture C++ (Actors, Pawns, composants, timers, collisions, interface) en réalisant un jeu complet du menu à l'écran de fin.
 
-Aux commandes de votre vaisseau, vous affrontez une **pluie d'astéroïdes** qui s'intensifie avec le temps.
-Détruisez-les pour marquer des points, récupérez des **bonus** et tenez le plus longtemps possible avec vos **3 vies**.
+C'est aussi le projet où j'ai appris à travailler avec Git et des branches `main` / `dev`, conflits compris.
 
----
+## Le jeu
 
-## Fonctionnalités Principales
+On pilote un vaisseau au milieu d'une pluie d'astéroïdes qui s'intensifie avec le temps. Chaque astéroïde détruit rapporte des points, et la partie s'arrête quand les trois vies sont perdues.
 
-- 🛸 **Vaisseau nerveux** : déplacements libres, tir et **dash** avec traînée fantôme.
-- ☄️ **Astéroïdes variés** : plusieurs types avec des PV aléatoires, un clignotement à l'impact, des explosions et des tremblements de caméra.
-- 📈 **Difficulté progressive** : les astéroïdes apparaissent de plus en plus souvent au fil de la partie.
-- 🎁 **Bonus** :
-  - ❤️ **Soin** : récupère une vie.
-  - 🚀 **Roquettes** : remplace les tirs par des roquettes pendant quelques secondes.
-- 🏆 **Score**, menu principal et écran de mort.
-- 🌌 **Fond spatial animé** en défilement continu.
+<table>
+<tr>
+<td width="33%" valign="top">
 
----
+**Le vaisseau**
+
+Déplacement libre, tir continu et un dash avec une traînée fantôme pour se faufiler entre les rochers.
+
+</td>
+<td width="33%" valign="top">
+
+**Les astéroïdes**
+
+Plusieurs tailles, des PV aléatoires, un flash à chaque impact, des explosions et des secousses de caméra.
+
+</td>
+<td width="33%" valign="top">
+
+**Les bonus**
+
+Le soin rend une vie. Les roquettes remplacent les tirs pendant quelques secondes.
+
+</td>
+</tr>
+</table>
+
+La cadence d'apparition suit la courbe `10 + √(7 × secondes)` : le jeu reste calme au début, puis devient vite intense.
 
 ## Aperçu
 
-<p align="center">
-  <img src="docs/media/space_2_bonus.gif" width="420" alt="Bonus et astéroïdes" />
-  <img src="docs/media/space_mort.png" width="420" alt="Écran de mort" />
-  <br>
-  <i>Esquive et destruction d'astéroïdes · Écran de fin avec le score</i>
-</p>
+<table>
+<tr>
+<td width="50%"><img src="docs/media/space_2_bonus.gif" width="100%" alt="Esquive d'astéroïdes" /></td>
+<td width="50%"><img src="docs/media/space_mort.png" width="100%" alt="Écran de fin" /></td>
+</tr>
+<tr>
+<td align="center"><sub>Esquive et destruction d'astéroïdes.</sub></td>
+<td align="center"><sub>L'écran de fin, avec le score.</sub></td>
+</tr>
+</table>
 
----
+## Sous le capot
 
-## Contrôles
+<details>
+<summary><b>Architecture</b></summary>
+<br>
+
+- `ASpaceShip` (Pawn) : déplacement, tir, dash avec cooldown, vies et bonus.
+- `AAsteroid` et `ABonus` : sprites animés en Paper2D (Flipbooks), qui se déplacent dans les limites de l'arène.
+- `AAsteroidSpawner` et `ABonusSpawner` : apparitions gérées par des timers.
+- `UGI_Game` (Game Instance) : garde le score entre les niveaux.
+
+</details>
+
+<details>
+<summary><b>Contrôles</b></summary>
+<br>
 
 | Action | Touches |
 |---|---|
-| Se déplacer | `Z` `Q` `S` `D` |
+| Se déplacer | `ZQSD` |
 | Tirer | Clic gauche |
-| Dash | `Espace` / Clic droit |
+| Dash | `Espace` ou clic droit |
 
----
+</details>
 
-## Côté Technique
+<details>
+<summary><b>Stack technique</b></summary>
+<br>
 
-- **`ASpaceShip`** (Pawn) : déplacement, tir, dash avec cooldown, gestion des vies et des bonus.
-- **`AAsteroid`** et **`ABonus`** : acteurs animés en **Paper2D (Flipbooks)**, qui se déplacent dans les limites de l'arène.
-- **`AAsteroidSpawner`** et **`ABonusSpawner`** : apparitions gérées par des timers, avec une cadence qui accélère.
-- **`UGI_Game`** (Game Instance) : conserve le score entre les niveaux.
-- Travail en **Git** avec branches `main` / `dev`, y compris la résolution volontaire de conflits.
+Unreal Engine 5.8 · C++ et Blueprints · Paper2D · Git LFS
 
----
-
-## Stack Technique
-
-- **Moteur :** Unreal Engine 5
-- **Langage :** C++ & Blueprints
-- **2D :** Paper2D (Sprites & Flipbooks)
-- **Versioning :** Git + Git LFS
-
----
+</details>
 
 ## Jouer
 
-🎮 Lien itch.io : *bientôt disponible*
+Le jeu sera bientôt disponible sur itch.io.
+
+<br>
+
+<div align="center">
+<sub>Sami Hajadi · UQAC 2026</sub>
+</div>
