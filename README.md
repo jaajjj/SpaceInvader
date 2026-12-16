@@ -1,6 +1,8 @@
 <h1 align="center">🚀 Space Invader</h1>
 
-<!-- Logo / bannière : remplacer par une image du jeu -->
+<p align="center">
+  <img src="docs/media/space_1_gameplay.gif" width="560" alt="Gameplay Space Invader" />
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Unreal_Engine_5-0E1128?style=for-the-badge&logo=unrealengine&logoColor=white" alt="Unreal Engine 5" />
@@ -17,7 +19,7 @@
 
 ## Contexte du Projet
 
-**Space Invader** est mon **premier projet sous Unreal Engine**, réalisé lors du **TP1** de programmation avec moteur de jeu.
+**Space Invader** est mon **premier projet sous Unreal Engine**, réalisé lors du **TP1** de programmation avec moteur de jeu à l'**UQAC**.
 
 🎯 **Objectif du projet :** prendre en main **Unreal Engine 5** et son architecture en **C++** (Actors, Pawns, composants, timers, collisions, UI) en créant un jeu complet de A à Z.
 
@@ -45,7 +47,12 @@ Détruisez-les pour marquer des points, récupérez des **bonus** et tenez le pl
 
 ## Aperçu
 
-<!-- Ajouter ici des captures d'écran ou un GIF du jeu -->
+<p align="center">
+  <img src="docs/media/space_2_bonus.gif" width="420" alt="Bonus et astéroïdes" />
+  <img src="docs/media/space_mort.png" width="420" alt="Écran de mort" />
+  <br>
+  <i>Esquive et destruction d'astéroïdes · Écran de fin avec le score</i>
+</p>
 
 ---
 
